@@ -17,3 +17,6 @@ Graphs/
 *.svg
 resultados*/
 *.egg-info/
+
+# Presentaciones (archivos grandes)
+*.pptx
