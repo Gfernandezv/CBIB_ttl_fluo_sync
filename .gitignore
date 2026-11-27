@@ -20,3 +20,7 @@ resultados*/
 
 # Presentaciones (archivos grandes)
 *.pptx
+
+# Entornos locales dentro del repo
+.conda/
+.venv/
