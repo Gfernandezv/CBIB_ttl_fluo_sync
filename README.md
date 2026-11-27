@@ -76,3 +76,6 @@ La v1 calculaba F₀ como la intensidad promediada a la temperatura objetivo ±1
 ## Repositorio
 
 `fluo_ttl/` paquete · `configs/` ejemplo de config de experimento · `macros/` Fiji (limpieza → ROIs → medición) · `notebooks/05_resultados_v2.ipynb` resultados · `notebooks/06_imagenes_v2.ipynb` mapas de ROIs y vistas por temperatura · `legacy/` v1.
+
+Scripts de figuras (requieren `pip install -e ".[imagenes]"` y los resultados de `fluo-ttl run`; cada uno documenta su uso en la cabecera):
+`fluo_ttl/figura_medicion.py` (ROI con D > 0, recortes y curvas por temperatura) · `fluo_ttl/imagen_rois.py` (contornos de ROI sobre la imagen media a distintas temperaturas) · `fluo_ttl/figura_pseudocolor_dpos.py` (pseudocolor agrupado con la curva de los ROI con D > 0).
