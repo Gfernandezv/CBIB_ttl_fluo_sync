@@ -4,19 +4,7 @@ channels:
 dependencies:
   - python=3.11
   - pip
-  - pyyaml
-  - scipy
-  - numpy
-  - pandas
-  - matplotlib
-  - h5py
-  - openpyxl
-  - python-dateutil
-  - pynwb
-  - jupyterlab
-  - pyqt
+  - ipykernel
   - pip:
-      - pyabf
-      - roifile
-      - tifffile
-      - -e .
+      # dependencias reales y extras de imagenes: ver pyproject.toml
+      - -e .[imagenes]

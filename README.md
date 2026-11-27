@@ -7,7 +7,12 @@ Respuesta de fluorescencia (Fluo-4) de TRPM3 sincronizada con temperatura. Cada 
 ## Instalación
 
 ```bash
-conda env create -f environment.yml && conda activate ttl_imagej   # o: pip install -e .
+conda env create -f environment.yml && conda activate ttl_imagej   # o: pip install -e ".[imagenes]"
+```
+
+El entorno solo instala lo que declara `pyproject.toml` (numpy, pandas, scipy, matplotlib, pyabf, pyyaml; con el extra `imagenes`, tifffile y roifile) más `ipykernel` para los notebooks. Ejecutar desde la raiz del repo. En un contenedor o en Kaggle basta la misma linea de `pip install`.
+
+```bash
 fluo-ttl --help
 ```
 
