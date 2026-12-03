@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "fluo-ttl"
 version = "2.0.0"
 description = "Sincronización fluorescencia (Fluo-4) y temperatura vía TTL para TRPM3: pipeline reproducible por línea de comandos."
+license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "scipy", "matplotlib", "pyabf", "pyyaml"]
 

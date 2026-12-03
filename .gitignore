@@ -24,3 +24,7 @@ resultados*/
 # Entornos locales dentro del repo
 .conda/
 .venv/
+
+# imagen de campos usada por fluo_ttl/figura_final.py
+!figuras/
+!figuras/campos_representativos_norm_v13.png

@@ -84,3 +84,27 @@ La v1 calculaba F₀ como la intensidad promediada a la temperatura objetivo ±1
 
 Scripts de figuras (requieren `pip install -e ".[imagenes]"` y los resultados de `fluo-ttl run`; cada uno documenta su uso en la cabecera):
 `fluo_ttl/figura_medicion.py` (ROI con D > 0, recortes y curvas por temperatura) · `fluo_ttl/imagen_rois.py` (contornos de ROI sobre la imagen media a distintas temperaturas) · `fluo_ttl/figura_pseudocolor_dpos.py` (pseudocolor agrupado con la curva de los ROI con D > 0).
+
+## Figura final (suplementario)
+
+`fluo_ttl/figura_final.py` genera la figura del suplementario: rampa de temperatura (esquema), campos pseudocolor basal y a ~40 °C, y las curvas ΔF/F₀ por genotipo (una fila por genotipo, eje X normalizado: 0 = inicio del calentamiento, 1 = primer frame a 40 °C o al máximo del registro). Escribe PNG, SVG (texto editable en Inkscape) y PDF.
+
+```bash
+pip install -e ".[imagenes]"
+fluo-ttl run <datos> -o resultados -c mi_experimento.yaml          # genera resultados/registros.csv
+python -m fluo_ttl.figura_final <datos> resultados -c mi_experimento.yaml \
+    --campos figuras/campos_representativos_norm_v13.png \
+    --excluir 1257/Nov252026_4 1257/Nov132026_8 -o figura_final.png
+```
+
+Parámetros por defecto (los de la figura publicada): línea base estable en los últimos 90 frames previos al calentamiento (|deriva lineal| ≤ 1 %, SD residual ≤ 0,8 %), subida > 0,93 (P95 de Wt) entre los últimos 30 frames previos y T ≥ 38 °C, media móvil de 10 frames (5 s a 0,5 s por frame) y regla relajada para 1243 (deriva ≤ 3 %, SD ≤ 1 %, subida > 0,4). Se pueden cambiar con `--deriva`, `--sd`, `--umbral`, `--suavizado` y `--relajado`. `nt` se muestra sin criterio de respuesta (solo el registro `nt/Nov242026_3`, 72 ROI al azar con semilla 7).
+
+Notas:
+- La selección de ROI exige la respuesta que se quiere ilustrar, por lo que es circular por construcción: muestra que los mutantes responden a la temperatura, no compara amplitudes entre genotipos.
+- Los campos pseudocolor se recortan de `figuras/campos_representativos_norm_v13.png` (F de Fluo-4 por registro, escalada a los percentiles 1–99,7 de su frame a ~20 °C). Las coordenadas de recorte están fijas en `RB` y `CB` dentro del script; si se regenera esa imagen con otro formato, hay que actualizarlas.
+- Las dos exclusiones de 1257 (`Nov252026_4`: saltos coincidentes con los escalones de temperatura; `Nov132026_8`: artefacto común en los frames previos al calentamiento) se pasan con `--excluir`.
+- La rampa dibujada en la primera fila es un esquema (T = 22,5 °C antes del inicio; 22,5 + 17,5·(1 − e^(−x/0,2032)) después), no un registro.
+
+## Licencia
+
+MIT (ver `LICENSE`).
