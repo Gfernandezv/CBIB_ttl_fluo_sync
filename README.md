@@ -117,6 +117,8 @@ python -m fluo_ttl.figura_final <datos> resultados -c mi_experimento.yaml \
     --excluir 1257/Nov252026_4 1257/Nov132026_8 -o figura_final.png
 ```
 
+Para hacerlo sin instalar nada en tu equipo, abre `notebooks/Colab_reproducir_figura.ipynb` en Google Colab ([abrir](https://colab.research.google.com/github/Gfernandezv/CBIB_ttl_fluo_sync/blob/v2.0.0/notebooks/Colab_reproducir_figura.ipynb)): instala el código desde GitHub (etiqueta `v2.0.0`), descarga los datos de Zenodo, verifica los SHA-256 y regenera la figura comprobando los conteos de ROI.
+
 `mi_experimento.yaml` (en la raíz de este repositorio) lista los genotipos y los dos registros incluidos a mano (`1236/Nov062026_16`, `1265/Nov05/Nov052026_14`). `fluo-ttl scan` puede elegir registros distintos a los de la figura porque sus umbrales TTL por defecto no sirven para todas las fechas; por eso la figura usa `registros_figura_final.csv` tal cual.
 
 ## Licencia
