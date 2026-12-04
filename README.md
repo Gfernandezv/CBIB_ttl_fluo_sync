@@ -105,6 +105,20 @@ Notas:
 - Las dos exclusiones de 1257 (`Nov252026_4`: saltos coincidentes con los escalones de temperatura; `Nov132026_8`: artefacto común en los frames previos al calentamiento) se pasan con `--excluir`.
 - La rampa dibujada en la primera fila es un esquema (T = 22,5 °C antes del inicio; 22,5 + 17,5·(1 − e^(−x/0,2032)) después), no un registro.
 
+## Datos
+
+Los datos mínimos para reproducir la figura (62 registros: `.abf`, `*_ROI_Results.csv`, `*_drift_shifts_ij.csv` y `registros_figura_final.csv`; sin los stacks de imagen) están en Zenodo: https://doi.org/10.5281/zenodo.24835733
+
+```bash
+# descargar y descomprimir el zip del registro de Zenodo, luego:
+mkdir resultados && cp <datos>/registros_figura_final.csv resultados/registros.csv
+python -m fluo_ttl.figura_final <datos> resultados -c mi_experimento.yaml \
+    --campos figuras/campos_representativos_norm_v13.png \
+    --excluir 1257/Nov252026_4 1257/Nov132026_8 -o figura_final.png
+```
+
+`mi_experimento.yaml` (en la raíz de este repositorio) lista los genotipos y los dos registros incluidos a mano (`1236/Nov062026_16`, `1265/Nov05/Nov052026_14`). `fluo-ttl scan` puede elegir registros distintos a los de la figura porque sus umbrales TTL por defecto no sirven para todas las fechas; por eso la figura usa `registros_figura_final.csv` tal cual.
+
 ## Licencia
 
 MIT (ver `LICENSE`).
