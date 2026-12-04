@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it together with the data set below."
+title: "fluo_ttl: synchronization of Fluo-4 fluorescence and temperature (TTL) for TRPM3"
+version: 2.0.0
+license: MIT
+repository-code: "https://github.com/Gfernandezv/CBIB_ttl_fluo_sync"
+authors:
+  - family-names: Fernández
+    given-names: Germán
+    affiliation: "Neural Circuits Laboratory, Pontificia Universidad Católica de Chile"
+references:
+  - type: dataset
+    title: "Fluo-4 calcium imaging and temperature recordings of wild-type and ANAP-labeled TRPM3 variants"
+    authors:
+      - family-names: Fernández
+        given-names: Germán
+    doi: "10.5281/zenodo.24835733"
